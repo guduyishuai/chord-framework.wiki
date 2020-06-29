@@ -58,7 +58,7 @@ chord:
               - pattern: /test/** # api匹配规则，可以使用ant风格
                 stategy: PREFIX # 匹配策略，支持的有EXACT，PREFIX，REGEX，CONTAINS
 ```
-如上配置，凡是test开始的请求会被作为一组api进行限流
+如上配置，凡是test开始的请求会被作为一组api进行限流   
 策略支持的有
 - EXACT：只有与pattern完全相等的请求被认为是api组的成员
 - PREFIX：和pattern前缀匹配的请求被认为是api组的成员
