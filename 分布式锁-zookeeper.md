@@ -52,14 +52,14 @@ chord:
         connectString: 127.0.0.1:2181 # zookeeper连接地址
         lockPath: /examples/locks # 锁节点
 ```
-其余配置项
-sessionTimeoutMs：session超时时间，默认60000nm
-connectionTimeoutMs：连接超时时间，默认15000nm
+其余配置项   
+* sessionTimeoutMs：session超时时间，默认60000nm
+* connectionTimeoutMs：连接超时时间，默认15000nm
 
 # 编码
-注入`ZookeeeperLockFactoryWrapper`，通过`ZookeeeperLockFactoryWrapper`获得分布式锁`Lock`对象
-由于使用zookeeper，需要通过`ZookeeeperLockFactoryWrapper`获得`CuratorFramework`
-最后要记得关闭`CuratorFramework`和`ZookeeeperLockFactoryWrapper`
+注入`ZookeeeperLockFactoryWrapper`，通过`ZookeeeperLockFactoryWrapper`获得分布式锁`Lock`对象   
+由于使用zookeeper，需要通过`ZookeeeperLockFactoryWrapper`获得`CuratorFramework`   
+最后要记得关闭`CuratorFramework`和`ZookeeeperLockFactoryWrapper`   
 示例如下：
 ``` java
 
