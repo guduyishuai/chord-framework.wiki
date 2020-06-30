@@ -40,7 +40,13 @@
     <artifactId>curator-framework</artifactId>
 </dependency>
 ```
-spring-boot的依赖省略
+spring-boot的自身依赖省略，比如
+``` xml
+<dependency>
+   <groupId>org.springframework.boot</groupId>
+   <artifactId>spring-boot-starter</artifactId>
+</dependency>
+```
 
 # 配置
 在application.yml中进行配置
