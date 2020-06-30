@@ -23,7 +23,7 @@ chord:
       redission:
         config: "classpath:redission_lock.yml" # redission的具体配置
 ```
-例子中的redission_lock.yml配置和redission的配置完全一样   
+例子中的redission_lock.yml配置和redission的配置完全一样，支持单机，哨兵，集群配置   
 可以参考redission官方文档获取更多的信息https://github.com/redisson/redisson/wiki/2.-Configuration   
 举例如下：
 ``` yaml
