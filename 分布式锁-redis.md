@@ -113,10 +113,6 @@ public void test() {
      }
    } catch ( Exception e ) {
        e.printStackTrace();
-   } finally {
-       // 清空资源
-       CloseableUtils.closeQuietly(client);
-       zookeeeperLockFactoryWrapper.close();
    }
 }
 
