@@ -40,7 +40,7 @@
     <artifactId>curator-framework</artifactId>
 </dependency>
 ```
-spring-boot的自身依赖省略，比如
+spring-boot的自身依赖省略，比如：
 ``` xml
 <dependency>
    <groupId>org.springframework.boot</groupId>
