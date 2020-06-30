@@ -25,7 +25,7 @@ chord:
 ```
 例子中的redission_lock.yml配置和redission的配置完全一样   
 可以参考redission官方文档获取更多的信息https://github.com/redisson/redisson/wiki/2.-Configuration   
-举例如下
+举例如下：
 ``` yaml
 singleServerConfig:
   idleConnectionTimeout: 8
@@ -49,9 +49,8 @@ transportMode: "NIO"
 ```
 
 # 编码
-注入`ZookeeeperLockFactoryWrapper`，通过`ZookeeeperLockFactoryWrapper`获得分布式锁`Lock`对象   
-由于使用zookeeper，需要通过`ZookeeeperLockFactoryWrapper`获得`CuratorFramework`   
-最后要记得关闭`CuratorFramework`和`ZookeeeperLockFactoryWrapper`   
+注入`RedissionLockFactory`，通过`RedissionLockFactory`获得分布式锁`Lock`对象   
+通过`Lock`完成加锁和锁释放   
 示例如下：
 ``` java
 
