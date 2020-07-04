@@ -17,6 +17,12 @@
       <artifactId>chord-framework-sentinel-gateway-adapter-starter</artifactId>
       <version>${chord.framework.version}</version>
    </dependency>
+
+   <dependency>
+      <groupId>com.chord.framework</groupId>
+      <artifactId>chord-framework-sentinel-starter</artifactId>
+      <version>${chord.framework.version}</version>
+   </dependency>
 ```
 
 # 配置
