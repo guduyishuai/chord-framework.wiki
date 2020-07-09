@@ -24,7 +24,7 @@ public interface AuthorityService {
 protected abstract List<AuthorityModel> doGetAuthority();
 ```
 以下提供一个简单的例子
-```
+``` java
 @Bean
 public AuthorityService authorityService() {
    return new AbstractAuthorityService() {
