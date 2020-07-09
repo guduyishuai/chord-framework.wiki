@@ -36,8 +36,8 @@ public interface UserDetailsLoader {
 ## 生成token
 认证地址为/oauth/token，可以通过chord.security.loginPage和chord.security.loginAccess进行配置，这样做的话需要实现自己的token生成逻辑   
 这里用密码模式进行举例，所需的参数如下：   
-* client_id：默认是chord，可以自己指定，配置项为chord.security.client.clients[0].clientId
-* clientSecret：默认是chord，可以自己指定，配置项为chord.security.client.clients[0].clientSecret
+* client_id：默认是chord，可以自己指定，配置项为chord.security.client.infos[0].clientId
+* clientSecret：默认是chord，可以自己指定，配置项为chord.security.client.infos[0].clientSecret
 * scope：授权的范围，可以随便填写
 * grant_type：password，其他模式和spring-security-oauth2的填写方式相同
 * username：用户名
