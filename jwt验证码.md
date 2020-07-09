@@ -53,7 +53,7 @@ chord:
         url: redis://127.0.0.1:6379
 ```
 从chord.security.captcha.connection开始的设置通spring的redis设置，支持单点，哨兵，集群   
-这里的redis设置时独立的，项目本身可以使用其他的redis
+这里的redis设置是独立的，项目本身可以使用其他的redis
 ``` yaml
 spring:
   redis:
