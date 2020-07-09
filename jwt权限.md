@@ -46,7 +46,7 @@ public AuthorityService authorityService() {
 ```
 
 # 用户的权限
-用户的权限是在认证服务器，认证用户身份的时候指定的，参看`jwt快速搭建`章节的`身份认证`。实现UserDetailsLoader接口,并注册成bean 
+用户的权限是在认证服务器，认证用户身份的时候指定的，参看`jwt快速搭建`章节的`身份认证`。实现UserDetailsLoader接口,并注册成bean   
 以下举一个简单的例子
 ``` java
 @Bean
