@@ -70,16 +70,16 @@ chord:
 ``` java
 
 @Autowired
-private ZookeeeperLockFactoryWrapper zookeeeperLockFactoryWrapper;
+private LockFactory lockFactory;
 
 public void test() {
    // 获得zookeeper的CuratorFramework
-   CuratorFramework client = zookeeeperLockFactoryWrapper.getCuratorFramework();
+   CuratorFramework client = lockFactory.getCuratorFramework();
    try {
      // 链接zookeeper
      client.start();
      // 获得分布式锁对象
-     Lock lock = zookeeeperLockFactoryWrapper.create("test");
+     Lock lock = lockFactory.create("test");
      // 获得锁
      if (!lock.acquire(time, unit) ) {
          throw new IllegalStateException("could not acquire the lock");
@@ -97,7 +97,7 @@ public void test() {
    } finally {
        // 清空资源
        CloseableUtils.closeQuietly(client);
-       zookeeeperLockFactoryWrapper.close();
+       lockFactory.close();
    }
 }
 
