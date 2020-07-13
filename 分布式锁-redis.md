@@ -93,12 +93,12 @@ chord:
 ``` java
 
 @Autowired
-private RedisLockFactory redisLockFactory;
+private LockFactory lockFactory;
 
 public void test() {
    try {
      // 获得分布式锁对象
-     Lock lock = RedisLockFactory .create("test");
+     Lock lock = lockFactory.create("test");
      // 获得锁
      if (!lock.acquire(time, unit) ) {
          throw new IllegalStateException("could not acquire the lock");
