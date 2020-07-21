@@ -1,5 +1,5 @@
 # 说明
-框架如果使用精确一致性语义，只需要将@EnableKafka的模式设置为EOS，默认则为EOS   
+框架如果使用精确一致性语义，只需要将@EnableKafka的模式设置为EOS，默认为EOS   
 如果不使用精确一致性语义，则设置为@EnableKafka(mode = EnableKafka.Mode.NORMAL)   
 
 # 生产者参数
