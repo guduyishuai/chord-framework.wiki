@@ -27,7 +27,7 @@ spring:
 ```
 
 # 使用方法
-使用方法和spring-kafka一样
+使用方法和spring-kafka一样，注意发送的时候要加上事务
 ``` java
  template.executeInTransaction(t ->
     t.send("topic1", "test")
