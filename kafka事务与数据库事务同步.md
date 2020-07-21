@@ -23,7 +23,7 @@ public void listen1(String in) {
    this.kafkaTemplate.send("topic2", in.toUpperCase());
 
    // 如果抛出异常，数据库回滚
-   // 当异常不存在时，会精确写一条记录，不会写和丢失
+   // 当异常不存在时，会精确插入一条记录，不会重复插入和丢失
    this.jdbcTemplate.execute("insert into mytable (data) values ('" + in + "')");
 }
 
