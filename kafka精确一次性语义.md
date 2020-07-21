@@ -30,7 +30,7 @@ spring:
 使用方法和spring-kafka一样
 ``` java
  template.executeInTransaction(t ->
-                t.send("topic1", "test")
+    t.send("topic1", "test")
  );
 ```
 
