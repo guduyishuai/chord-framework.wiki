@@ -17,7 +17,7 @@
 @EnableKafka默认是使用精确一次性语义，如果要禁用这个语义，需要设置@EnableKafka(mode = EnableKafka.Mode.NORMAL)   
 
 由于使用了事务   
-必须要加上事务id前缀
+必须要加上事务id前缀配置
 ``` yaml
 spring:
   kafka:
@@ -29,7 +29,9 @@ spring:
 # 使用方法
 使用方法和spring-kafka一样
 ``` java
-kafkaTemplate.send("topic1", "test")
+ template.executeInTransaction(t ->
+                t.send("topic1", "test")
+ );
 ```
 
 ``` java
