@@ -19,3 +19,37 @@
                    消费者比较多，加大该值，可以降低broker的工作负载   
                    调整为1MB
 - auto.offset.reset：默认为lastest，调整为earliest
+
+# 自定义参数
+如果要自定义参数进行调优，或者实现其他语义，比如最多一次性，至少一次性   
+可以通过继承NormalKafkaProducerFactory实现自己的ProducerFactory，继承NormalKafkaConsumerFactory实现自己的ConsumerFactory，然后注册成bean
+
+# 重试与失败处理
+默认重试使用指数退避测率，第一次重试延时500ms，然后每次按照1.5倍增加重试间隔时间，重试时间不超过1分钟，超过1分钟则做失败处理   
+默认失败处理仅仅记录错误日志   
+
+# 自定义重试与失败处理
+自定义重试策略，可以实现BackOff接口   
+自定义失败处理可以实现ConsumerRecordRecoverer接口   
+如果是精确一次性语义，则需要将实现的BackOff和ConsumerRecordRecoverer，设置到AfterRollbackProcessor中，并注册成bean，举例如下
+``` java
+@Bean
+public AfterRollbackProcessor<Object, Object> afterRollbackProcessor(ObjectProvider<ConsumerRecordRecoverer> consumerRecordRecoverer) {
+   ExponentialBackOff exponentialBackOff = new ExponentialBackOff(500L, 1.5);
+   exponentialBackOff.setMaxElapsedTime(60000);
+   return new DefaultAfterRollbackProcessor(consumerRecordRecoverer.getIfAvailable(
+       ()-> (record, ex) -> logger.error("Failed to process " + record, ex)
+   ), exponentialBackOff);
+}
+```
+如果是普通模式，则需要将实现的BackOff和ConsumerRecordRecoverer，设置到ErrorHandler中，并注册成bean，举例如下
+``` java
+@Bean
+public ErrorHandler errorHandler(ObjectProvider<ConsumerRecordRecoverer> consumerRecordRecoverer) {
+   ExponentialBackOff exponentialBackOff = new ExponentialBackOff(500L, 1.5);
+   exponentialBackOff.setMaxElapsedTime(60000);
+   return new SeekToCurrentErrorHandler(consumerRecordRecoverer.getIfAvailable(
+        ()-> (record, ex) -> logger.error("Failed to process " + record, ex)
+   ), exponentialBackOff);
+}
+```
