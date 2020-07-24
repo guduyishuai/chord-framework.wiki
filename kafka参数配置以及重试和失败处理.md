@@ -21,8 +21,9 @@
 - auto.offset.reset：默认为lastest，调整为earliest
 
 # 自定义参数
-如果要自定义参数进行调优,可以直接使用spring-kafka的配置项在yaml中配置   
-也可以通过继承NormalKafkaProducerFactory实现自己的ProducerFactory，继承NormalKafkaConsumerFactory实现自己的ConsumerFactory，然后注册成bean   
+如果要自定义参数进行调优,可以通过以下方式进行配置   
+- 直接使用spring-kafka的配置项在yaml中配置   
+- 通过继承NormalKafkaProducerFactory实现自己的ProducerFactory，继承NormalKafkaConsumerFactory实现自己的ConsumerFactory，然后注册成bean   
 需要注意的是，使用了语义，有些和语义相关的配置不能被覆盖
 
 # 重试与失败处理
