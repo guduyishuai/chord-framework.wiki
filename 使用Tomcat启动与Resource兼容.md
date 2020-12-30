@@ -13,8 +13,7 @@
 启动类继承`ChordTomcatServletInitializer`，重写configure方法，传入启动类
 ``` java
    @Override
-    protected SpringApplicationBuilder configure(SpringApplicationBuilder application)
-    {
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
         return application.sources(Application.class);
     }
 ```
