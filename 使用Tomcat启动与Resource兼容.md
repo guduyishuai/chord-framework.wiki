@@ -12,8 +12,17 @@
 # 使用方法
 启动类继承`ChordTomcatServletInitializer`，重写configure方法，传入启动类
 ``` java
-   @Override
+@SpringBootApplication
+public class Application extends ChordTomcatServletInitializer {
+
+    public static void main(String[] args) throws Exception {
+        SpringApplication.run(Application.class, args);
+    }
+
+    @Override
     protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
         return application.sources(Application.class);
     }
+
+}
 ```
